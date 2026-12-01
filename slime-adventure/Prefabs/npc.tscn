@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d0gf70qc0fnqu"]
 
 [ext_resource type="Texture2D" uid="uid://uy3v6tufa5e5" path="res://Assets/npc.png" id="1_jdim7"]
+[ext_resource type="Script" uid="uid://tvkcyinflerq" path="res://scripts/npc.gd" id="1_nrg37"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w1lh6"]
 size = Vector2(20, 16)
@@ -44,6 +45,7 @@ _data = {
 }
 
 [node name="npc" type="Area2D" unique_id=348094184]
+script = ExtResource("1_nrg37")
 
 [node name="Npc" type="Sprite2D" parent="." unique_id=1301821572]
 texture = ExtResource("1_jdim7")
@@ -56,3 +58,5 @@ shape = SubResource("RectangleShape2D_w1lh6")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=408780357]
 root_node = NodePath("../CollisionShape2D")
 libraries/ = SubResource("AnimationLibrary_4sblk")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

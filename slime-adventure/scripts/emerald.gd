@@ -11,6 +11,14 @@
 # < less than
 # > greater than.
 
+# math stuff.
+# + to add.
+# - to subtract.
+# / to divide.
+# * to multiply.
+# % to mod "modulate",
+#	mod returns remainder of division, even = 0, odd = 1.
+
 # var first.
 # var name second. in snake_case, exception if constant, all CAPS.
 # : third if declaring type.
@@ -18,6 +26,17 @@
 
 # . stuff
 # using . acceses var data
+
+# func stuff
+# func always first with functions.
+# func name second, all in snake_case.
+# ( third.
+# arguments if func has them fourth,
+#	argument name First, : second, argument type third.
+# ) always the fifth.
+# -> always sixth.
+# return type always seventh.
+# : is always eighth
 
 extends CharacterBody2D
 

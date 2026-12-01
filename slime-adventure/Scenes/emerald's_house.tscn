@@ -73,7 +73,7 @@ tile_map_data = PackedByteArray("AAAdAAgAAAAFAAAAAAAdAAcAAAAFAAAAAAAdAAYAAAAFAAA
 tile_set = SubResource("TileSet_y5kbg")
 collision_enabled = false
 
-[node name="loadingzone" parent="." unique_id=446622581 instance=ExtResource("3_5jirf")]
+[node name="Area1Zone" parent="." unique_id=446622581 instance=ExtResource("3_5jirf")]
 position = Vector2(16, 320.00003)
 scale = Vector2(1, 2)
 zone = "area_1.tscn"

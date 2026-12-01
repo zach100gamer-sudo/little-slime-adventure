@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://db64qqkmu1ejf"]
+
+[ext_resource type="Script" uid="uid://c4s3mijxhps40" path="res://scripts/tar_slime.gd" id="1_io68o"]
+[ext_resource type="Texture2D" uid="uid://bmk0f65gikvag" path="res://Assets/Enemy1-Sheet.png" id="2_t5xw5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh4p7"]
+atlas = ExtResource("2_t5xw5")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ak8gn"]
+atlas = ExtResource("2_t5xw5")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w1lh6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oh4p7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ak8gn")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w1lh6"]
+size = Vector2(17, 9)
+
+[node name="tar_slime" type="CharacterBody2D" unique_id=885000617]
+script = ExtResource("1_io68o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1066585425]
+sprite_frames = SubResource("SpriteFrames_w1lh6")
+animation = &"move"
+frame_progress = 0.16646653
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1548438643]
+position = Vector2(-2.5, 11.5)
+shape = SubResource("RectangleShape2D_w1lh6")
+
+[node name="ForwardRay2D" type="RayCast2D" parent="." unique_id=1658470639]
+target_position = Vector2(14, 0)
+
+[node name="DownRay2D" type="RayCast2D" parent="." unique_id=1093228296]
+position = Vector2(14, 0)
+target_position = Vector2(0, 21)
