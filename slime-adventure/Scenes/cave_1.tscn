@@ -64,4 +64,4 @@ tile_map_data = PackedByteArray("AAAAABMAAAADAAAAAAAjABMAAAADAAAAAAAcAA0AAAADAAA
 tile_set = SubResource("TileSet_w1lh6")
 
 [node name="tar_slime" parent="." unique_id=885000617 instance=ExtResource("4_i27f2")]
-position = Vector2(854, 367)
+position = Vector2(854, 368)
