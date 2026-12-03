@@ -3,6 +3,28 @@
 # : at end of if, elif, or else.
 # : at end of func.
 
+# or stuff.
+# or checks if < statement or > statement is true.
+# condition0 | condition1 | result,
+# true       | true       | true,
+# true       | false      | true,
+# false      | true       | true,
+# false      | false      | false.
+
+# and stuff.
+# and checks if both < and > are true,
+# condition0 | condition1 | result,
+# true       | true       | true,
+# true       | false      | false,
+# false      | true       | false,
+# false      | false      | false.
+
+# not stuff.
+# not and ! are the same.
+# not [true or false statement here],
+# ![true or false statement here],
+# not and ! make false>true and make true>false.
+
 # =!><
 # == equal to.
 # != not equal to.
@@ -45,6 +67,7 @@ class_name Player
 var max_jump_count : int = 1
 var jump_count : int = 0
 
+@export var hurt_box : Area2D
 @export var animator : AnimationPlayer
 @export var SPEED = 300.0
 @export var JUMP_VELOCITY = -400.0
@@ -104,22 +127,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 func check_upgrades():
 	if GameData.skills["double jump"]:
 		max_jump_count = 2
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+func _on_hurt_box_area_entered(area: Area2D) -> void:
+	if area.global_position.y <= hurt_box.global_position.y and area.is_in_group("Hurt"):
+		pass
