@@ -106,7 +106,7 @@ func _physics_process(delta: float) -> void:
 		elif direction > 0:
 			$EmeraldSheet.flip_h = false
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0.0, SPEED)
 
 	move_and_slide()
 
