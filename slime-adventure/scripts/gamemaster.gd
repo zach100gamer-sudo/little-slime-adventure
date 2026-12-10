@@ -12,4 +12,5 @@ func play() -> void:
 	var player := emerald.instantiate()
 	add_child(player)
 	
-	SceneManager.load_scene("emerald's_house.tscn", Vector2(808, 335))
+	#SceneManager.load_scene("emerald's_house.tscn", Vector2(808, 335))
+	SceneManager.load_scene("area_1.tscn", Vector2(160, 111)) 
