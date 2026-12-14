@@ -302,7 +302,7 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y5kbg"]
 size = Vector2(20, 10)
 
-[node name="Emerald" type="CharacterBody2D" unique_id=1561440021 node_paths=PackedStringArray("hurt_box", "animator")]
+[node name="Emerald" type="CharacterBody2D" unique_id=1561440021 node_paths=PackedStringArray("hurt_box", "animator") groups=["Interactor"]]
 script = ExtResource("1_mn1fq")
 hurt_box = NodePath("HurtBox")
 animator = NodePath("AnimationPlayer")
