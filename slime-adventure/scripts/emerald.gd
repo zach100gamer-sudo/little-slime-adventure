@@ -46,6 +46,9 @@
 # : third if declaring type.
 # fourth IS type always spelt in PascalCase, with exception to int, float, bool, null.
 
+# string stuff
+# string or string name "[insert word]".
+
 # . stuff
 # using . acceses var data
 

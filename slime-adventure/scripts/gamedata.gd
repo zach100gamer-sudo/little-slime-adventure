@@ -5,6 +5,7 @@ var gamemaster : Gamemaster
 var camera : Camera2D
 var player : Player
 var player_pos : Vector2
+var player_death_pos : Vector2 
 var skills : Dictionary[String, bool] = {
 	"absorb" : false,
 	"strength" : false,

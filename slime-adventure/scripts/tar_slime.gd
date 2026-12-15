@@ -4,6 +4,8 @@ extends CharacterBody2D
 @export var direction : int = 1 
 @export var fRay : RayCast2D
 @export var dRay : RayCast2D
+@export var HurtBoxCollider : CollisionShape2D
+@export var ColliderOffset : float = 0.1
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
@@ -26,3 +28,11 @@ func turn() -> void:
 	dRay.position *= -1
 	fRay.target_position *= -1
 	sprite.flip_h = direction < 0
+
+
+func _on_hurt_box_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Hurt"): 
+		if area.global_position.y <= HurtBoxCollider.global_position.y and !GameData.player.is_on_floor():
+			queue_free()
+		else:
+			SceneManager.load_scene(GameData.current_level, GameData.player_pos)

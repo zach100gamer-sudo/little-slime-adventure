@@ -14,4 +14,6 @@ func _process(delta: float) -> void:
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Interactor"):
+		GameData.player_pos = player_pos
+		GameData.current_level = zone
 		SceneManager.load_scene(zone, player_pos)
