@@ -10,7 +10,6 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
-
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -29,10 +28,10 @@ func turn() -> void:
 	fRay.target_position *= -1
 	sprite.flip_h = direction < 0
 
-
 func _on_hurt_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hurt"): 
 		if area.global_position.y <= HurtBoxCollider.global_position.y and !GameData.player.is_on_floor():
+			GameData.spawn_death(global_position, Color.BLACK)
 			queue_free()
 		else:
-			SceneManager.load_scene(GameData.current_level, GameData.player_pos)
+			GameData.player.dead = true

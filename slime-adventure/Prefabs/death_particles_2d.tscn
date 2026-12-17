@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://frwlkf0ehho8"]
+
+[ext_resource type="Texture2D" uid="uid://cevfyjww8atpk" path="res://Assets/death particle.png" id="1_yhnlf"]
+[ext_resource type="Script" uid="uid://crdgqtmcfivls" path="res://scripts/death_particles_2d.gd" id="2_608du"]
+
+[sub_resource type="Curve" id="Curve_w1lh6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5, 0.79775286), 0.70411974, 0.70411974, 0, 0, Vector2(1, 0.033707857), -2.5650084, 0.0, 0, 0]
+point_count = 3
+
+[node name="DeathParticles2D" type="CPUParticles2D" unique_id=134195073]
+emitting = false
+amount = 24
+texture = ExtResource("1_yhnlf")
+one_shot = true
+explosiveness = 1.0
+emission_shape = 2
+emission_sphere_radius = 8.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 69.1
+scale_amount_curve = SubResource("Curve_w1lh6")
+script = ExtResource("2_608du")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

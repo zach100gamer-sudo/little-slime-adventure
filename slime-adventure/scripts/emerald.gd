@@ -69,6 +69,8 @@ class_name Player
 
 var max_jump_count : int = 1
 var jump_count : int = 0
+var dead : bool = false
+var death_timer : float = 0.0
 
 @export var hurt_box : Area2D
 @export var animator : AnimationPlayer
@@ -81,6 +83,15 @@ func _ready() -> void:
 	GameData.player = self
 
 func _physics_process(delta: float) -> void:
+	if dead:
+		visible = false
+		death_timer += delta
+		if death_timer >= 1.0:
+			dead = false
+			visible = true
+			death_timer = 0.0
+			SceneManager.load_scene(GameData.current_level, GameData.player_pos)
+		return
 	# handle the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
