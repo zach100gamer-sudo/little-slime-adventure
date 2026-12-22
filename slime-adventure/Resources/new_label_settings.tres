@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://dqr2a44kq08pg"]
+
+[ext_resource type="FontFile" uid="uid://ct5dy6acbkoxw" path="res://Assets/Fonts/Pinzelan-Regular.ttf" id="1_sf7bm"]
+
+[resource]
+font = ExtResource("1_sf7bm")
+font_color = Color(0, 0, 0, 1)

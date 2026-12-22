@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://mj21jq48kmi8" path="res://scripts/emerald.gd" id="1_mn1fq"]
 [ext_resource type="Texture2D" uid="uid://tmd0q3frtmb5" path="res://Assets/Emerald-Sheet.png" id="2_2e22i"]
 [ext_resource type="Script" uid="uid://b43mj0h4g4wev" path="res://scripts/camera_2d.gd" id="3_2e22i"]
+[ext_resource type="Texture2D" uid="uid://cek8dfqh654po" path="res://Assets/dialog-box.png" id="4_k86iq"]
+[ext_resource type="LabelSettings" uid="uid://dqr2a44kq08pg" path="res://Resources/new_label_settings.tres" id="5_7ujcg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w1lh6"]
 size = Vector2(20, 10.75)
@@ -333,6 +335,44 @@ shape = SubResource("RectangleShape2D_y5kbg")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1542512479]
 position = Vector2(0, -38)
 script = ExtResource("3_2e22i")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=847966851]
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=378488341]
+custom_minimum_size = Vector2(0, 64)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/MarginContainer" unique_id=288406520]
+layout_mode = 2
+texture = ExtResource("4_k86iq")
+patch_margin_left = 14
+patch_margin_top = 8
+patch_margin_right = 14
+patch_margin_bottom = 8
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer" unique_id=1136947832]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=735989860]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Hello"
+label_settings = ExtResource("5_7ujcg")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

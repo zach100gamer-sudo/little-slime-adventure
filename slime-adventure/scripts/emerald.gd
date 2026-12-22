@@ -84,6 +84,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if dead:
+		if visible:
+			GameData.spawn_death(global_position, Color.LIME_GREEN)
 		visible = false
 		death_timer += delta
 		if death_timer >= 1.0:
