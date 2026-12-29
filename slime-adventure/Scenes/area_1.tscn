@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cqsnxw0fklyye" path="res://scripts/Scenes/area_1.gd" id="1_wp32v"]
 [ext_resource type="PackedScene" uid="uid://bded2ynaigffj" path="res://Prefabs/loadingzone.tscn" id="3_jklmv"]
 [ext_resource type="Texture2D" uid="uid://bfshuykqblx26" path="res://Assets/DarkBackground-Sheet.png" id="4_kgqqh"]
+[ext_resource type="PackedScene" uid="uid://d0gf70qc0fnqu" path="res://Prefabs/npc.tscn" id="5_xdrte"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xdrte"]
 texture = ExtResource("4_kgqqh")
@@ -79,3 +80,8 @@ position = Vector2(48, 96)
 scale = Vector2(1, 2)
 zone = "emerald's_house.tscn"
 player_pos = Vector2(143, 335)
+
+[node name="npc" parent="." unique_id=348094184 instance=ExtResource("5_xdrte")]
+position = Vector2(1746, 112)
+color = Color(0.93794686, 0.12761933, 0.16893244, 1)
+dialog = "whats up"

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://mj21jq48kmi8" path="res://scripts/emerald.gd" id="1_mn1fq"]
 [ext_resource type="Texture2D" uid="uid://tmd0q3frtmb5" path="res://Assets/Emerald-Sheet.png" id="2_2e22i"]
 [ext_resource type="Script" uid="uid://b43mj0h4g4wev" path="res://scripts/camera_2d.gd" id="3_2e22i"]
+[ext_resource type="Script" uid="uid://dpen747il6hw4" path="res://scripts/dialog_container.gd" id="4_2apbq"]
 [ext_resource type="Texture2D" uid="uid://cek8dfqh654po" path="res://Assets/dialog-box.png" id="4_k86iq"]
 [ext_resource type="LabelSettings" uid="uid://dqr2a44kq08pg" path="res://Resources/new_label_settings.tres" id="5_7ujcg"]
 
@@ -304,6 +305,60 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y5kbg"]
 size = Vector2(20, 10)
 
+[sub_resource type="Animation" id="Animation_waora"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 400)]
+}
+
+[sub_resource type="Animation" id="Animation_ve4or"]
+resource_name = "hide_dialog"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 280), Vector2(0, 400)]
+}
+
+[sub_resource type="Animation" id="Animation_3461b"]
+resource_name = "show_dialog"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 400), Vector2(0, 280)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ve4or"]
+_data = {
+&"RESET": SubResource("Animation_waora"),
+&"hide_dialog": SubResource("Animation_ve4or"),
+&"show_dialog": SubResource("Animation_3461b")
+}
+
 [node name="Emerald" type="CharacterBody2D" unique_id=1561440021 node_paths=PackedStringArray("hurt_box", "animator")]
 script = ExtResource("1_mn1fq")
 hurt_box = NodePath("HurtBox")
@@ -337,23 +392,28 @@ position = Vector2(0, -38)
 script = ExtResource("3_2e22i")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=847966851]
-visible = false
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=378488341]
+[node name="DialogContainer" type="MarginContainer" parent="CanvasLayer" unique_id=378488341]
 custom_minimum_size = Vector2(0, 64)
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -16.0
+offset_top = 40.0
+offset_bottom = 120.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
+script = ExtResource("4_2apbq")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/MarginContainer" unique_id=288406520]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/DialogContainer" unique_id=1661484721]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_ve4or")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/DialogContainer" unique_id=288406520]
 layout_mode = 2
 texture = ExtResource("4_k86iq")
 patch_margin_left = 14
@@ -361,18 +421,20 @@ patch_margin_top = 8
 patch_margin_right = 14
 patch_margin_bottom = 8
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer" unique_id=1136947832]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/DialogContainer" unique_id=1136947832]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=735989860]
+[node name="DialogText" type="Label" parent="CanvasLayer/DialogContainer/MarginContainer" unique_id=735989860]
+custom_minimum_size = Vector2(600, 32)
 layout_mode = 2
 size_flags_vertical = 1
 text = "Hello"
 label_settings = ExtResource("5_7ujcg")
+autowrap_mode = 3
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

@@ -44,8 +44,10 @@ _data = {
 &"npc idle": SubResource("Animation_copy4")
 }
 
-[node name="npc" type="Area2D" unique_id=348094184]
+[node name="npc" type="Area2D" unique_id=348094184 node_paths=PackedStringArray("animation", "sprite")]
 script = ExtResource("1_nrg37")
+animation = NodePath("AnimationPlayer")
+sprite = NodePath("Npc")
 
 [node name="Npc" type="Sprite2D" parent="." unique_id=1301821572]
 texture = ExtResource("1_jdim7")
@@ -60,3 +62,4 @@ root_node = NodePath("../CollisionShape2D")
 libraries/ = SubResource("AnimationLibrary_4sblk")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
