@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfshuykqblx26"
-path="res://.godot/imported/DarkBackground-Sheet.png-b84816dd3097af50fbd767c3c2713d55.ctex"
+uid="uid://c7jyamnieo6cj"
+path="res://.godot/imported/cloudbackground.png-653ac50ab341ccf470f0ee174322193c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/DarkBackground-Sheet.png"
-dest_files=["res://.godot/imported/DarkBackground-Sheet.png-b84816dd3097af50fbd767c3c2713d55.ctex"]
+source_file="res://Assets/Backgrounds/cloudbackground.png"
+dest_files=["res://.godot/imported/cloudbackground.png-653ac50ab341ccf470f0ee174322193c.ctex"]
 
 [params]
 

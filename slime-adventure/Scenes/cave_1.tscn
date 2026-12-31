@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bogeal6wbxpwb" path="res://scripts/Scenes/cave_1.gd" id="1_6ga4w"]
 [ext_resource type="Texture2D" uid="uid://dh2xiypfbqn2f" path="res://Assets/game sprites.png" id="1_8lpba"]
-[ext_resource type="Texture2D" uid="uid://bfshuykqblx26" path="res://Assets/DarkBackground-Sheet.png" id="2_03oo3"]
+[ext_resource type="Texture2D" uid="uid://bfshuykqblx26" path="res://Assets/Backgrounds/DarkBackground-Sheet.png" id="2_03oo3"]
 [ext_resource type="PackedScene" uid="uid://db64qqkmu1ejf" path="res://Prefabs/tar_slime.tscn" id="4_i27f2"]
 [ext_resource type="PackedScene" uid="uid://bded2ynaigffj" path="res://Prefabs/loadingzone.tscn" id="5_k1554"]
 

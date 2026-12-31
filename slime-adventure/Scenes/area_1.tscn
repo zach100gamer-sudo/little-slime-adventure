@@ -3,8 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://dh2xiypfbqn2f" path="res://Assets/game sprites.png" id="1_cuj55"]
 [ext_resource type="Script" uid="uid://cqsnxw0fklyye" path="res://scripts/Scenes/area_1.gd" id="1_wp32v"]
 [ext_resource type="PackedScene" uid="uid://bded2ynaigffj" path="res://Prefabs/loadingzone.tscn" id="3_jklmv"]
-[ext_resource type="Texture2D" uid="uid://bfshuykqblx26" path="res://Assets/DarkBackground-Sheet.png" id="4_kgqqh"]
+[ext_resource type="Texture2D" uid="uid://bfshuykqblx26" path="res://Assets/Backgrounds/DarkBackground-Sheet.png" id="4_kgqqh"]
 [ext_resource type="PackedScene" uid="uid://d0gf70qc0fnqu" path="res://Prefabs/npc.tscn" id="5_xdrte"]
+[ext_resource type="Texture2D" uid="uid://b4npv4ldx4tga" path="res://Assets/Backgrounds/skybackground.png" id="6_6lqvh"]
+[ext_resource type="Texture2D" uid="uid://c7jyamnieo6cj" path="res://Assets/Backgrounds/cloudbackground.png" id="7_di6ls"]
+[ext_resource type="Texture2D" uid="uid://ddemyap7iehuf" path="res://Assets/Backgrounds/justbackground.png" id="8_yvksn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xdrte"]
 texture = ExtResource("4_kgqqh")
@@ -85,3 +88,33 @@ player_pos = Vector2(143, 335)
 position = Vector2(1746, 112)
 color = Color(0.93794686, 0.12761933, 0.16893244, 1)
 dialog = "whats up"
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1054733325]
+z_index = -1
+scroll_offset = Vector2(0, -167)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Skybackground" type="Sprite2D" parent="Parallax2D" unique_id=151084746]
+texture = ExtResource("6_6lqvh")
+offset = Vector2(320, 180)
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=126975127]
+z_index = -1
+scroll_offset = Vector2(0, -167)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Cloudbackground" type="Sprite2D" parent="Parallax2D2" unique_id=301335651]
+texture = ExtResource("7_di6ls")
+offset = Vector2(320, 180)
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=1408553552]
+z_index = -1
+scroll_offset = Vector2(0, -167)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Justbackground" type="Sprite2D" parent="Parallax2D3" unique_id=543698671]
+texture = ExtResource("8_yvksn")
+offset = Vector2(320, 180)
